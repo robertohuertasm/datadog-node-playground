@@ -1,4 +1,5 @@
 const express = require('express');
+const helmet = require('helmet');
 require('dotenv').config();
 
 const winstonLogger = require('./logger').winstonLogger;
@@ -6,6 +7,8 @@ const log = winstonLogger.info;
 
 const app = express();
 const port = 8080;
+
+app.use(helmet());
 
 app.get('/', (req, res) => {
   log('DDNP: main entry point called');
